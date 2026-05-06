@@ -1,0 +1,18 @@
+GitHub 长期分享发布方式
+
+请在 GitHub 新建一个公开仓库，仓库名必须是：
+1661463932sj-afk.github.io
+
+创建时建议：
+1. Public
+2. 不要勾选 Add a README file
+3. 不要添加 .gitignore
+4. 不要添加 license
+
+创建完成后，这个网站的长期链接会是：
+https://1661463932sj-afk.github.io/
+
+然后双击当前目录里的：
+publish-github-pages.cmd
+
+如果 push 成功，几分钟后就可以通过上面的链接访问。
