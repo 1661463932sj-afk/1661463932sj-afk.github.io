@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="刘明远作品集后台编辑页面。">
+  <title>作品集后台｜刘明远</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-mark">LMY</span>
+        <div>
+          <strong>作品集后台</strong>
+          <p>本地编辑 / 导入导出 / 图片预览</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#section-personal">个人信息</a>
+        <a href="#section-skills">技能模块</a>
+        <a href="#section-projects">作品案例</a>
+        <a href="#section-actions">保存与导入导出</a>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button class="sidebar-button primary" type="button" id="save-button">保存修改</button>
+        <button class="sidebar-button" type="button" id="reset-button">恢复默认数据</button>
+        <button class="sidebar-button" type="button" id="export-button">导出作品集数据</button>
+        <label class="sidebar-button upload-button" for="import-file">导入作品集数据</label>
+        <input id="import-file" type="file" accept=".json" hidden>
+        <a class="sidebar-link" href="index.html">返回前台作品集</a>
+      </div>
+
+      <p class="sidebar-tips">提示：上传图片会转成 base64 保存在浏览器本地，适合面试前快速替换预览。</p>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <p class="admin-kicker">Portfolio Admin</p>
+          <h1>可编辑作品集后台</h1>
+          <p>这里修改并保存后，回到前台刷新即可看到最新版本。</p>
+        </div>
+        <div class="admin-status" id="save-status">当前状态：未保存新修改</div>
+      </header>
+
+      <section class="admin-section" id="section-personal">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Section 01</p>
+            <h2>个人信息编辑</h2>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>姓名</span>
+            <input type="text" id="personal-name">
+          </label>
+          <label class="field">
+            <span>求职方向</span>
+            <input type="text" id="personal-direction">
+          </label>
+          <label class="field full">
+            <span>首页主标题</span>
+            <input type="text" id="personal-title">
+          </label>
+          <label class="field full">
+            <span>首页副标题</span>
+            <input type="text" id="personal-subtitle">
+          </label>
+          <label class="field full">
+            <span>个人简介</span>
+            <textarea id="personal-introduction" rows="5"></textarea>
+          </label>
+          <label class="field full">
+            <span>联系方式</span>
+            <input type="text" id="personal-contact">
+          </label>
+        </div>
+      </section>
+
+      <section class="admin-section" id="section-skills">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Section 02</p>
+            <h2>技能模块编辑</h2>
+          </div>
+          <button class="action-button" type="button" id="add-skill-button">新增技能卡片</button>
+        </div>
+        <div class="dynamic-list" id="skills-editor"></div>
+      </section>
+
+      <section class="admin-section" id="section-projects">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Section 03</p>
+            <h2>作品案例编辑</h2>
+          </div>
+          <button class="action-button" type="button" id="add-project-button">新增作品案例</button>
+        </div>
+        <div class="dynamic-list" id="projects-editor"></div>
+      </section>
+
+      <section class="admin-section" id="section-actions">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Section 04</p>
+            <h2>保存与导入导出</h2>
+          </div>
+        </div>
+        <div class="action-panel">
+          <article>
+            <h3>保存修改</h3>
+            <p>把当前编辑结果保存到浏览器本地，前台页面刷新后立即同步。</p>
+            <button class="action-button strong" type="button" id="save-button-inline">保存修改</button>
+          </article>
+          <article>
+            <h3>恢复默认数据</h3>
+            <p>恢复作品集初始内容，适合误操作后快速回退。</p>
+            <button class="action-button" type="button" id="reset-button-inline">恢复默认数据</button>
+          </article>
+          <article>
+            <h3>导出数据</h3>
+            <p>把当前作品集下载为 `portfolio-data.json`，方便备份或迁移。</p>
+            <button class="action-button" type="button" id="export-button-inline">导出作品集数据</button>
+          </article>
+          <article>
+            <h3>导入数据</h3>
+            <p>把之前导出的 `portfolio-data.json` 重新导入并覆盖当前内容。</p>
+            <label class="action-button" for="import-file-inline">导入作品集数据</label>
+            <input id="import-file-inline" type="file" accept=".json" hidden>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="portfolio-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
